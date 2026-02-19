@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nauti Names – Custom Boat Lettering</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:wght@400;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0b1a35;
+      --navy-mid: #142244;
+      --red: #cc1f2d;
+      --red-bright: #e8212f;
+      --gold: #c9a84c;
+      --white: #f5f5f0;
+      --offwhite: #e8e4d9;
+      --gray: #8a8a8a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── ROPE BORDER UTILITY ── */
+    .rope-border {
+      border: 3px solid var(--gold);
+      outline: 1px solid rgba(201,168,76,0.3);
+      outline-offset: 6px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(11,26,53,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--red);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.12em;
+      color: var(--white);
+    }
+    .nav-logo span { color: var(--red); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2.5rem;
+    }
+    nav ul a {
+      text-decoration: none;
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--offwhite);
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--red); }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      padding: 6rem 2rem 4rem;
+    }
+
+    /* animated wave background */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 110%, rgba(204,31,45,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 100% 80% at 20% -10%, rgba(201,168,76,0.08) 0%, transparent 50%);
+    }
+
+    .wave-svg {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      opacity: 0.12;
+    }
+
+    /* grid texture overlay */
+    #hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.4rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 14vw, 11rem);
+      line-height: 0.9;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      animation: fadeUp 0.9s 0.1s ease both;
+    }
+    .hero-title .red { color: var(--red); }
+
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--offwhite);
+      margin: 1.6rem 0 2.4rem;
+      opacity: 0.85;
+      animation: fadeUp 1s 0.2s ease both;
+    }
+
+    .hero-divider {
+      width: 80px; height: 3px;
+      background: var(--red);
+      margin: 0 auto 2.2rem;
+      animation: fadeUp 1s 0.25s ease both;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 1s 0.35s ease both;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 1rem 2.2rem;
+      border-radius: 2px;
+      transition: all 0.25s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--red);
+      color: var(--white);
+      border: 2px solid var(--red);
+    }
+    .btn-primary:hover {
+      background: var(--red-bright);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(204,31,45,0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid var(--gold);
+    }
+    .btn-outline:hover {
+      background: rgba(201,168,76,0.12);
+      transform: translateY(-2px);
+    }
+
+    .hero-contact-strip {
+      margin-top: 3.5rem;
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      animation: fadeUp 1s 0.45s ease both;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.95rem;
+      color: var(--offwhite);
+      opacity: 0.8;
+    }
+    .contact-item svg { color: var(--gold); }
+    .contact-item a { color: inherit; text-decoration: none; }
+    .contact-item a:hover { color: var(--gold); }
+
+    /* ── SERVICES STRIP ── */
+    #services {
+      background: var(--red);
+      padding: 1.4rem 2rem;
+      overflow: hidden;
+    }
+    .services-ticker {
+      display: flex;
+      gap: 3rem;
+      animation: ticker 22s linear infinite;
+      white-space: nowrap;
+    }
+    .services-ticker span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.15em;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+    .services-ticker .dot {
+      color: rgba(255,255,255,0.4);
+    }
+
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── ABOUT STRIP ── */
+    #about {
+      background: var(--navy-mid);
+      padding: 5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #about::before {
+      content: 'SINCE 2000';
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18vw;
+      color: rgba(255,255,255,0.02);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .about-inner {
+      position: relative;
+      max-width: 660px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .about-inner h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      letter-spacing: 0.06em;
+      line-height: 1;
+      color: var(--white);
+      margin-bottom: 1.2rem;
+    }
+    .about-inner p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--offwhite);
+      opacity: 0.8;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      color: var(--red);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-top: 0.3rem;
+    }
+
+    /* ── FAQ ── */
+    #faq {
+      background: var(--navy);
+      padding: 6rem 2rem;
+    }
+    .faq-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .faq-inner .section-label { margin-bottom: 0.8rem; }
+    .faq-inner h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      letter-spacing: 0.06em;
+      color: var(--white);
+      margin-bottom: 3rem;
+    }
+
+    .faq-item {
+      border-top: 1px solid rgba(201,168,76,0.2);
+      padding: 0;
+    }
+    .faq-item:last-child { border-bottom: 1px solid rgba(201,168,76,0.2); }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 0;
+      text-align: left;
+      gap: 1rem;
+    }
+    .faq-question span {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--white);
+      font-weight: 700;
+    }
+    .faq-icon {
+      width: 28px; height: 28px;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.2s;
+      color: var(--gold);
+      font-size: 1.1rem;
+      font-weight: 300;
+      line-height: 1;
+    }
+    .faq-item.open .faq-icon {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 400px;
+      padding-bottom: 1.4rem;
+    }
+    .faq-answer p {
+      font-size: 0.97rem;
+      line-height: 1.85;
+      color: var(--offwhite);
+      opacity: 0.78;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--navy-mid);
+      padding: 6rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    #contact::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: -60px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(204,31,45,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .contact-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .contact-inner .section-label { margin-bottom: 0.8rem; }
+    .contact-inner h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      letter-spacing: 0.06em;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .contact-inner > p {
+      font-size: 0.95rem;
+      color: var(--offwhite);
+      opacity: 0.7;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+    @media (max-width: 560px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.45rem; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 2px;
+      padding: 0.85rem 1rem;
+      color: var(--white);
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.97rem;
+      transition: border-color 0.2s, background 0.2s;
+      outline: none;
+      -webkit-appearance: none;
+    }
+    .form-group select option { background: var(--navy-mid); }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--gold);
+      background: rgba(255,255,255,0.08);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    .form-submit {
+      margin-top: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .form-note {
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    /* direct contact cards */
+    .contact-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+    @media (max-width: 480px) {
+      .contact-cards { grid-template-columns: 1fr; }
+    }
+    .contact-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 2px;
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .contact-card:hover {
+      background: rgba(204,31,45,0.1);
+      border-color: var(--red);
+    }
+    .card-icon {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: rgba(204,31,45,0.15);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-icon svg { width: 20px; height: 20px; color: var(--red); }
+    .card-text-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+    .card-text-value {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-top: 0.15rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #070f1e;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      border-top: 2px solid var(--red);
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.1em;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+    .footer-logo span { color: var(--red); }
+    footer p {
+      font-size: 0.8rem;
+      color: var(--gray);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* mobile nav */
+    @media (max-width: 600px) {
+      nav ul { gap: 1.4rem; }
+      nav ul a { font-size: 0.75rem; }
+      .nav-logo { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo"><span>Nauti</span> Names</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <svg class="wave-svg" viewBox="0 0 1440 200" preserveAspectRatio="none" height="200">
+      <path fill="rgba(201,168,76,0.6)" d="M0,100 C360,200 1080,0 1440,100 L1440,200 L0,200 Z"/>
+      <path fill="rgba(204,31,45,0.4)" d="M0,130 C400,50 1040,180 1440,120 L1440,200 L0,200 Z"/>
+    </svg>
+    <div class="hero-inner">
+      <p class="hero-eyebrow">⚓ Long Island, New York</p>
+      <h1 class="hero-title"><span class="red">Nauti</span><br>Names</h1>
+      <div class="hero-divider"></div>
+      <p class="hero-subtitle">Custom Boat Lettering &amp; Installations — Crafted for the Open Water</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Get in Touch</a>
+        <a href="#faq" class="btn btn-outline">Learn More</a>
+      </div>
+      <div class="hero-contact-strip">
+        <div class="contact-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4Zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2Zm13 2.383-4.708 2.825L15 11.105V5.383Zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741Z"/></svg>
+          <a href="mailto:nautiboatnames@gmail.com">nautiboatnames@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES TICKER -->
+  <section id="services" aria-hidden="true">
+    <div class="services-ticker">
+      <!-- duplicated for seamless loop -->
+      <span>Boat Names</span><span class="dot">✦</span>
+      <span>Transom Lettering</span><span class="dot">✦</span>
+      <span>Hailing Ports</span><span class="dot">✦</span>
+      <span>Registration Numbers</span><span class="dot">✦</span>
+      <span>Custom Graphics</span><span class="dot">✦</span>
+      <span>Vinyl Decals</span><span class="dot">✦</span>
+      <span>On-Site Installation</span><span class="dot">✦</span>
+
+      <span>Boat Names</span><span class="dot">✦</span>
+      <span>Transom Lettering</span><span class="dot">✦</span>
+      <span>Hailing Ports</span><span class="dot">✦</span>
+      <span>Registration Numbers</span><span class="dot">✦</span>
+      <span>Custom Graphics</span><span class="dot">✦</span>
+      <span>Vinyl Decals</span><span class="dot">✦</span>
+      <span>On-Site Installation</span><span class="dot">✦</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-inner">
+      <p class="section-label">Who We Are</p>
+      <h2>Your Name.<br>Your Vessel.<br>Done Right.</h2>
+      <p>
+        Nauti Names specializes in custom boat lettering and vinyl installations across Long Island and beyond.
+        Whether you're naming a new vessel, updating old lettering, or adding registration numbers, we bring
+        professional craftsmanship and an eye for detail to every job — right at your dock.
+      </p>
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Custom Work</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">On-Site</div>
+          <div class="stat-label">Installation</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">Any</div>
+          <div class="stat-label">Boat Type</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="faq-inner">
+      <p class="section-label">Questions & Answers</p>
+      <h2>Got Questions?<br>We've Got Answers.</h2>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>What types of lettering and graphics do you offer?</span>
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p>We offer a wide range of custom vinyl lettering including boat names, transom text, hailing ports, registration numbers, and decorative graphics. We work with a variety of fonts, colors, and styles to match your vision and your vessel's aesthetic.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>Do you come to my boat, or do I need to bring it to you?</span>
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p>We come to you! All installations are done on-site at your marina or dock. Just let us know your location and we'll coordinate a convenient time to get the job done without you having to move your boat.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>How long does a typical installation take?</span>
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p>Most installations are completed within one to two hours depending on the size and complexity of the lettering. We'll give you a more precise estimate once we know the details of your project.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>How do I get a quote?</span>
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p>Simply reach out via the contact form below, send us an email, or give us a call. Let us know the font or style you have in mind (or we can help you choose), the size of the area, and we'll get back to you quickly with pricing.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>How long will the vinyl lettering last?</span>
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p>We use high-quality marine-grade vinyl designed to withstand UV exposure, saltwater, and the elements. With proper care, you can expect the lettering to last many years before any fading or peeling occurs.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>What areas do you service?</span>
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p>We are based on Long Island, NY and service the surrounding area. If you're outside our typical range, reach out and we'll do our best to accommodate you or point you in the right direction.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <p class="section-label">Get In Touch</p>
+      <h2>Let's Name<br>Your Boat.</h2>
+      <p>Fill out the form and we'll get back to you as soon as possible.</p>
+
+      <form id="contactForm" onsubmit="handleSubmit(event)">
+        <div class="contact-grid">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="Captain John Smith" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="(631) 555-0100" />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="service">Service Needed</label>
+            <select id="service" name="service">
+              <option value="">Select a service...</option>
+              <option>Boat Name / Transom Lettering</option>
+              <option>Registration Numbers</option>
+              <option>Hailing Port</option>
+              <option>Custom Graphics / Decals</option>
+              <option>Multiple / Other</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="message">Tell Us About Your Project</label>
+            <textarea id="message" name="message" placeholder="Font style, boat name, size, location, any special requests..."></textarea>
+          </div>
+        </div>
+        <div class="form-submit">
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <span class="form-note" id="formNote"></span>
+        </div>
+      </form>
+
+      <div class="contact-cards">
+        <a class="contact-card" href="mailto:nautiboatnames@gmail.com">
+          <div class="card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4Zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2Zm13 2.383-4.708 2.825L15 11.105V5.383Zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741Z"/></svg>
+          </div>
+          <div>
+            <div class="card-text-label">Email Us</div>
+            <div class="card-text-value">nautiboatnames@gmail.com</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo"><span>Nauti</span> Names</div>
+    <p>Custom Boat Lettering Installations &nbsp;·&nbsp; Long Island, NY</p>
+  </footer>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(i => {
+          i.classList.remove('open');
+          i.querySelector('.faq-icon').textContent = '+';
+          i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.querySelector('.faq-icon').textContent = '−';
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    // Contact form mock submit
+    function handleSubmit(e) {
+      e.preventDefault();
+      const note = document.getElementById('formNote');
+      note.style.color = 'var(--gold)';
+      note.textContent = 'Message sent! We\'ll be in touch soon.';
+      e.target.reset();
+      setTimeout(() => { note.textContent = ''; }, 5000);
+    }
+  </script>
+</body>
+</html>
